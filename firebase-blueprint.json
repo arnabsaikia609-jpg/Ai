@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Marker document granting app-level admin access.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "description": "Admin role label." }
+      },
+      "required": ["role"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player profile storing default game handles, UIDs, and virtual Arena Coins.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Public player display name." },
+        "pubgIgn": { "type": "string", "description": "Default PUBG in-game name." },
+        "pubgUid": { "type": "string", "description": "Default PUBG character ID." },
+        "freeFireIgn": { "type": "string", "description": "Default Free Fire in-game name." },
+        "freeFireUid": { "type": "string", "description": "Default Free Fire UID." },
+        "ludoIgn": { "type": "string", "description": "Default Ludo display name." },
+        "ludoId": { "type": "string", "description": "Default Ludo player tag/ID." },
+        "arenaCoins": { "type": "integer", "description": "Virtual non-monetary tournament coins." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "arenaCoins", "createdAt", "updatedAt"]
+    },
+    "PlayerStats": {
+      "title": "PlayerStats",
+      "description": "Public non-PII leaderboard statistics per player.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Player Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Player display name." },
+        "favoriteGame": { "type": "string", "enum": ["PUBG", "FREE_FIRE", "LUDO"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "wins": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "points": { "type": "integer" },
+        "pubgPoints": { "type": "integer" },
+        "freeFirePoints": { "type": "integer" },
+        "ludoPoints": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "favoriteGame", "visibility", "wins", "matchesPlayed", "points", "pubgPoints", "freeFirePoints", "ludoPoints", "createdAt", "updatedAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Public tournament lobby metadata for PUBG, Free Fire, and Ludo (excludes private custom room credentials).",
+      "type": "object",
+      "properties": {
+        "hostUserId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "game": { "type": "string", "enum": ["PUBG", "FREE_FIRE", "LUDO"] },
+        "title": { "type": "string" },
+        "mapName": { "type": "string" },
+        "mode": { "type": "string" },
+        "rules": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "LOCKED", "LIVE", "COMPLETED"] },
+        "roomState": { "type": "string", "enum": ["PENDING", "DRAFT", "RELEASED"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "maxSlots": { "type": "integer" },
+        "slotsFilled": { "type": "integer" },
+        "entryCoins": { "type": "integer" },
+        "prizeCoins": { "type": "integer" },
+        "startTimeEpochMs": { "type": "integer" },
+        "participantUids": { "type": "array", "description": "Bounded list (max 100) of registered user UIDs for fast membership checks." },
+        "winnerName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["hostUserId", "hostName", "game", "title", "mapName", "mode", "rules", "status", "roomState", "visibility", "maxSlots", "slotsFilled", "entryCoins", "prizeCoins", "startTimeEpochMs", "participantUids", "createdAt", "updatedAt"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Player registration entry inside a tournament keyed by player UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "hostUserId": { "type": "string" },
+        "tournamentId": { "type": "string" },
+        "ign": { "type": "string" },
+        "gameUid": { "type": "string" },
+        "teamName": { "type": "string" },
+        "slotNumber": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "hostUserId", "tournamentId", "ign", "gameUid", "slotNumber", "createdAt", "updatedAt"]
+    },
+    "RoomVault": {
+      "title": "RoomVault",
+      "description": "Restricted custom room credentials (Room ID/Code, Password, Server, Host Notes) readable only by host/admin or registered players once released.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "hostUserId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "roomPassword": { "type": "string" },
+        "serverRegion": { "type": "string" },
+        "hostNotes": { "type": "string" },
+        "released": { "type": "boolean" },
+        "releasedAt": { "type": "string", "format": "date-time", "description": "Timestamp when host released credentials." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["tournamentId", "hostUserId", "roomId", "roomPassword", "serverRegion", "hostNotes", "released", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "App-level admin markers."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private player profile documents scoped strictly to owner UID."
+    },
+    "/player_stats/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerStats" },
+      "description": "Public non-PII leaderboard statistics."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Tournament catalog lobbies for PUBG, Free Fire, and Ludo."
+    },
+    "/tournaments/{tournamentId}/registrations/{regUserId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Per-player tournament registration documents."
+    },
+    "/tournaments/{tournamentId}/room_vault/{vaultDocId}": {
+      "schema": { "$ref": "#/entities/RoomVault" },
+      "description": "Protected custom room credentials vault (doc ID: credentials)."
+    }
+  }
+}

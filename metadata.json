@@ -1,0 +1,6 @@
+{
+  "name": "TriArena",
+  "description": "Multi-game esports tournament hub for PUBG, Free Fire, and Ludo with secure custom room management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
